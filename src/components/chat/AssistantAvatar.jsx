@@ -27,7 +27,7 @@ export default function AssistantAvatar({ size = 28, className = "", override })
   }
 
   if (avatar === "logo") {
-    return <LogoMark size={size} onDark className={className} />;
+    return <LogoMark size={Math.round(size * 0.52)} onDark className={className} />;
   }
 
   if (avatar === "spark") {

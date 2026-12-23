@@ -1,8 +1,15 @@
-import { ArrowUpRight } from "lucide-react";
+import { CalendarCheck, Compass, Palette, Repeat, Target } from "lucide-react";
 import AssistantAvatar from "./AssistantAvatar";
 import { suggestedQuestions } from "../../data/chatbot";
 import { assistant } from "../../config/assistant";
 import { useChatSettings } from "./ChatSettingsContext";
+
+const ICONS = {
+  "plan-day": CalendarCheck,
+  focus: Target,
+  routine: Repeat,
+  image: Palette,
+};
 
 /**
  * Polished empty/welcome state shown before the first message. The name/icon
@@ -22,21 +29,26 @@ export default function WelcomeState({ onPick, disabled }) {
 
       <div className="chat-welcome__suggestions">
         <span className="chat-welcome__label">Try asking</span>
-        {suggestedQuestions.map((q, i) => (
-          <button
-            key={q.intent || i}
-            type="button"
-            className="chat-suggestion"
-            disabled={disabled}
-            onClick={(e) => {
-              e.stopPropagation();
-              onPick(q);
-            }}
-          >
-            <span>{q.label}</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </button>
-        ))}
+        {suggestedQuestions.map((q, i) => {
+          const Icon = ICONS[q.icon || q.intent] || Compass;
+          return (
+            <button
+              key={q.intent || i}
+              type="button"
+              className="chat-suggestion"
+              disabled={disabled}
+              onClick={(e) => {
+                e.stopPropagation();
+                onPick(q);
+              }}
+            >
+              <span className="chat-suggestion__icon" aria-hidden="true">
+                <Icon size={16} />
+              </span>
+              <span>{q.label}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

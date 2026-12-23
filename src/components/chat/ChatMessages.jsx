@@ -43,6 +43,8 @@ export default function ChatMessages({
   };
 
   useEffect(() => {
+    // The welcome state reads from the top — never scroll past the greeting.
+    if (!messages.length && !typing) return;
     const last = messages[messages.length - 1];
     // Always follow the user's own message and the thinking state; otherwise
     // only follow new AI messages if the reader is already near the bottom.

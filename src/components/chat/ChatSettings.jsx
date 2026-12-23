@@ -140,11 +140,6 @@ export default function ChatSettings() {
           <RotateCcw size={14} /> Reset to default
         </button>
       </div>
-
-      <p className="chat-settings__note">
-        Changes apply once saved, and stick in this browser. To change the
-        default for everyone, edit <code>src/config/assistant.js</code>.
-      </p>
     </div>
   );
 }

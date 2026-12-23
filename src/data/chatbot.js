@@ -22,7 +22,7 @@ export const suggestedQuestions = [
   { label: "Help me plan my day", intent: "plan-day" },
   { label: "What should I focus on today?", intent: "focus" },
   { label: "Help me build a better routine", intent: "routine" },
-  { label: "🎨 Design a calm desktop wallpaper" },
+  { label: "Design a calm desktop wallpaper", icon: "image" },
   { label: "Explore OneOS features", intent: "features" },
 ];
 
