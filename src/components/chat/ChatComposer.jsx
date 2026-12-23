@@ -90,7 +90,7 @@ export default function ChatComposer({ onSend, disabled, open }) {
           className="chat-composer__input"
           rows={1}
           value={value}
-          placeholder={imageMode ? "Describe an image to create…" : "Ask LifeOS anything…"}
+          placeholder={imageMode ? "Describe an image to create…" : "Ask OneOS anything…"}
           aria-label={`Message ${settings.name}`}
           autoComplete="off"
           onChange={(e) => {

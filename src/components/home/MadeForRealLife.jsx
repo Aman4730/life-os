@@ -9,9 +9,9 @@ export default function MadeForRealLife() {
     <section className="mrl section" aria-labelledby="mrl-title">
       <Container>
         <SectionHeading
-          eyebrow="A Day With LifeOS"
+          eyebrow="A Day With OneOS"
           title="Made for real life."
-          subtitle="From the first coffee to the weekend wind-down, LifeOS keeps up with the rhythm of your days."
+          subtitle="From the first coffee to the weekend wind-down, OneOS keeps up with the rhythm of your days."
           as="h2"
         />
 

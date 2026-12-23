@@ -97,7 +97,7 @@
   line-height: var(--leading-snug);
 }
 
-/* What LifeOS quietly does at that moment — anchored to the card foot. */
+/* What OneOS quietly does at that moment — anchored to the card foot. */
 .mrl__detail {
   margin-top: auto;
   padding-top: var(--space-sm);

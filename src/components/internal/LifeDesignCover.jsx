@@ -3,7 +3,7 @@ import "./LifeDesignCover.css";
 /**
  * Bespoke editorial cover for the "Life Design" feature article. A calm dawn
  * with an ascending, planned path toward a rising sun — evoking intentional
- * living, growth and self-direction, in the LifeOS palette. Pure SVG, so it's
+ * living, growth and self-direction, in the OneOS palette. Pure SVG, so it's
  * retina-perfect and dependency-free; swap the post's `image` for a real photo
  * whenever one is ready.
  */

@@ -1,29 +1,26 @@
+import oneosMark from "../../assets/oneos-mark.png";
+import oneosMarkBase from "../../assets/oneos-mark-base.png";
+import MarkBall from "../ui/MarkBall";
 import "./InfinityArt.css";
 
 /**
- * On-brand SVG rendition of the LifeOS infinity-on-podium hero art.
+ * On-brand SVG rendition of the OneOS infinity-on-podium hero art.
  * Ships complete out of the box; swap for a real 3D render by replacing
  * this component's usage in SecondBrain.jsx with an <img> if desired.
  */
 export default function InfinityArt() {
+  const prefersReduced =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
   return (
     <svg
       className="infinity-art"
       viewBox="0 0 480 380"
       role="img"
-      aria-label="LifeOS infinity emblem resting on a podium"
+      aria-label="OneOS infinity emblem resting on a podium"
     >
       <defs>
-        <linearGradient id="artGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#f2d18a" />
-          <stop offset="45%" stopColor="#d6a03a" />
-          <stop offset="100%" stopColor="#a9761f" />
-        </linearGradient>
-        <linearGradient id="artBlue" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#4d80e0" />
-          <stop offset="55%" stopColor="#25549f" />
-          <stop offset="100%" stopColor="#12244f" />
-        </linearGradient>
         <radialGradient id="sphereGold" cx="35%" cy="30%" r="75%">
           <stop offset="0%" stopColor="#f7e4b0" />
           <stop offset="55%" stopColor="#d6a03a" />
@@ -54,13 +51,13 @@ export default function InfinityArt() {
 
       {/* Infinity mark */}
       <g transform="translate(240 250) rotate(-8)" filter="url(#soft)">
-        {/* left gold loop */}
-        <ellipse cx="-70" cy="0" rx="62" ry="46" fill="none" stroke="url(#artGold)" strokeWidth="30" />
-        {/* right blue loop */}
-        <ellipse cx="70" cy="0" rx="62" ry="46" fill="none" stroke="url(#artBlue)" strokeWidth="30" />
-        {/* center joint */}
-        <rect x="-14" y="-16" width="28" height="32" rx="6" fill="url(#artGold)" transform="rotate(45)" />
+        <image href={prefersReduced ? oneosMark : oneosMarkBase} x="-147" y="-66" width="294" height="132" />
       </g>
+      {!prefersReduced && (
+        <g transform="translate(240 250) rotate(-8) translate(-147 -66) scale(0.4594)">
+          <MarkBall />
+        </g>
+      )}
 
       {/* Floating gold spheres */}
       <circle cx="360" cy="188" r="34" fill="url(#sphereGold)" filter="url(#soft)" />

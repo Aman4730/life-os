@@ -35,7 +35,7 @@ export default function LifeRemembers() {
         <SectionHeading
           eyebrow="Memory OS"
           title="A life that remembers."
-          subtitle="Important details shouldn't disappear into old notes, chats and forgotten tabs. Ask, and LifeOS brings back the moment, with all its context."
+          subtitle="Important details shouldn't disappear into old notes, chats and forgotten tabs. Ask, and OneOS brings back the moment, with all its context."
           as="h2"
         />
 
@@ -90,7 +90,7 @@ export default function LifeRemembers() {
             </div>
           </Reveal>
 
-          {/* What LifeOS keeps connected for you */}
+          {/* What OneOS keeps connected for you */}
           <ol className="lr__timeline">
             {memoryItems.map((m, i) => (
               <Reveal as="li" key={m.title} className="lr__item" delay={(i % 2) * 80}>

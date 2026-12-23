@@ -3,7 +3,7 @@ export const testimonials = [
   {
     id: 1,
     quote:
-      "LifeOS has simplified my entire life. Everything in one place. Total game changer.",
+      "OneOS has simplified my entire life. Everything in one place. Total game changer.",
     name: "Arjun P.",
     role: "Entrepreneur",
     initials: "AP",

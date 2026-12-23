@@ -54,5 +54,15 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), devChatFunction(env)],
+    server: {
+      // The Nest backend (server/) handles early-access, newsletter and
+      // contact form submissions — proxy just those paths so the forms can
+      // POST same-origin in dev (chat keeps using the in-process middleware).
+      proxy: {
+        '/api/early-access': { target: 'http://localhost:3001', changeOrigin: true },
+        '/api/newsletter': { target: 'http://localhost:3001', changeOrigin: true },
+        '/api/contact': { target: 'http://localhost:3001', changeOrigin: true },
+      },
+    },
   }
 })

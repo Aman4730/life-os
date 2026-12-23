@@ -14,6 +14,9 @@ export const config = {
   maxDuration: 60,
 };
 
+// Static reference so Vercel injects this secret into the function runtime.
+void process.env.GEMINI_API_KEY;
+
 async function runChat(method, body, headers = {}) {
   return chatHandler({
     httpMethod: method,

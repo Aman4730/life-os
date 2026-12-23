@@ -31,7 +31,7 @@ const chapters = [
   {
     n: "03",
     eyebrow: "The vision",
-    title: "LifeOS brings your context together.",
+    title: "OneOS brings your context together.",
     body: "A calmer, more capable way to live with technology — where everything works as one, privately, and quietly around you.",
   },
 ];
@@ -39,7 +39,7 @@ const chapters = [
 const values = [
   { icon: Heart, title: "People before features", body: "We build for real lives, not feature checklists." },
   { icon: Shield, title: "Privacy is non-negotiable", body: "Your memory is yours — encrypted and never sold." },
-  { icon: Zap, title: "Proactive, not passive", body: "LifeOS helps before you have to ask." },
+  { icon: Zap, title: "Proactive, not passive", body: "OneOS helps before you have to ask." },
   { icon: Users, title: "Built with our community", body: "Founders and early users shape what comes next." },
 ];
 
@@ -48,7 +48,7 @@ const values = [
 const founder = {
   name: "Aarav Mehta",
   role: "Founder & CEO",
-  bio: "Spent a decade building consumer products and got tired of stitching his own life together across apps. Started LifeOS to build the calm, connected system he wished existed.",
+  bio: "Spent a decade building consumer products and got tired of stitching his own life together across apps. Started OneOS to build the calm, connected system he wished existed.",
   variant: 0,
   featured: true,
   social: { href: "https://www.linkedin.com/", label: "LinkedIn" },
@@ -56,14 +56,14 @@ const founder = {
 
 const team = [
   { name: "Nina Kapoor", role: "Head of Product", bio: "Turns messy real-life problems into simple, humane product.", variant: 2, social: { href: "https://www.linkedin.com/" } },
-  { name: "Rohan Das", role: "Engineering Lead", bio: "Builds the memory and systems that make LifeOS feel effortless.", variant: 4, social: { href: "https://www.linkedin.com/" } },
+  { name: "Rohan Das", role: "Engineering Lead", bio: "Builds the memory and systems that make OneOS feel effortless.", variant: 4, social: { href: "https://www.linkedin.com/" } },
   { name: "Sara Iyer", role: "Design Lead", bio: "Obsessed with calm interfaces and the details that build trust.", variant: 1, social: { href: "https://www.linkedin.com/" } },
 ];
 
 const timeline = [
   { when: "The spark", title: "An idea", body: "Frustration with juggling a dozen disconnected apps." },
   { when: "2025", title: "First prototype", body: "A single assistant with one shared memory." },
-  { when: "Today", title: "LifeOS", body: "AI, memory, planning, wellness and LifeScore — connected." },
+  { when: "Today", title: "OneOS", body: "AI, memory, planning, wellness and LifeScore — connected." },
   { when: "Next", title: "The future", body: "An assistant that quietly handles the busywork of life." },
 ];
 
@@ -84,7 +84,7 @@ export default function About() {
             Technology should help you <em>live better.</em>
           </h1>
           <p className="about-hero__lead">
-            LifeOS began with a simple belief: your tools should remember,
+            OneOS began with a simple belief: your tools should remember,
             understand and help — so you can spend less time managing apps and
             more time actually living.
           </p>
@@ -114,7 +114,7 @@ export default function About() {
             <InfinityArt />
           </Reveal>
           <div className="about-why__copy">
-            <span className="eyebrow">Why we&rsquo;re building LifeOS</span>
+            <span className="eyebrow">Why we&rsquo;re building OneOS</span>
             <h2 className="about-why__title">
               One assistant. One memory. One life.
             </h2>
@@ -147,7 +147,7 @@ export default function About() {
           <SectionHeading
             eyebrow="The people"
             title="Built by people who care how technology fits into real life"
-            subtitle="A small, senior team spread across time zones — designers, engineers and builders who use LifeOS every day."
+            subtitle="A small, senior team spread across time zones — designers, engineers and builders who use OneOS every day."
           />
           <div className="about-team">
             <Reveal className="about-team__lead">
@@ -212,13 +212,13 @@ export default function About() {
           </div>
           <p className="about-roles__note">
             <Sparkles size={14} /> Don&rsquo;t see your role? Tell us how
-            you&rsquo;d make LifeOS better.
+            you&rsquo;d make OneOS better.
           </p>
         </Container>
       </section>
 
       <CtaBand
-        title="Want to shape LifeOS?"
+        title="Want to shape OneOS?"
         text="Become an early supporter and help decide what personal AI should be."
         primaryLabel="Become a Founder"
         secondaryLabel="Read the Blog"

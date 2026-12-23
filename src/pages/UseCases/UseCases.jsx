@@ -21,7 +21,7 @@ const day = [
     tint: "blue",
     title: "Wake up to a clear day",
     description:
-      "Before your first coffee, LifeOS has your brief ready — what's on, what matters, and what it has already handled for you.",
+      "Before your first coffee, OneOS has your brief ready — what's on, what matters, and what it has already handled for you.",
     points: [
       "Today's plan, already prioritized",
       "Calendar, reminders and weather in one glance",
@@ -34,7 +34,7 @@ const day = [
     tint: "purple",
     title: "Stay on top without the overwhelm",
     description:
-      "As things shift, LifeOS keeps your priorities and context in front of you — and quietly protects the focus time you need to do real work.",
+      "As things shift, OneOS keeps your priorities and context in front of you — and quietly protects the focus time you need to do real work.",
     points: [
       "Your plan adapts as the day changes",
       "Context pulled straight from your memory",
@@ -60,7 +60,7 @@ const day = [
 
 const personas = [
   { icon: Briefcase, tint: "blue", label: "Busy Professional", variant: "plan", title: "Run your day, not the other way round", desc: "Your brief, your plan and your priorities in one place — with focus time protected automatically.", outcome: "Calmer, more focused days" },
-  { icon: Rocket, tint: "purple", label: "Entrepreneur", variant: "context", title: "Hold the whole business in one mind", desc: "Product, people and money — LifeOS keeps the context so nothing important slips through.", outcome: "Nothing falls through the cracks" },
+  { icon: Rocket, tint: "purple", label: "Entrepreneur", variant: "context", title: "Hold the whole business in one mind", desc: "Product, people and money — OneOS keeps the context so nothing important slips through.", outcome: "Nothing falls through the cracks" },
   { icon: GraduationCap, tint: "green", label: "Student", variant: "deadlines", title: "Stay ahead of every deadline", desc: "Classes, assignments and life, balanced into a plan you can actually keep.", outcome: "On top of your studies" },
   { icon: Palette, tint: "orange", label: "Creator", variant: "idea", title: "Capture ideas, ship more of them", desc: "Catch the spark, connect it to the work, and move it forward — without losing momentum.", outcome: "More making, less managing" },
   { icon: Home, tint: "red", label: "Family", variant: "family", title: "Keep the whole home in sync", desc: "Shared plans, reminders and routines the entire household can rely on.", outcome: "One home, one source of truth" },
@@ -77,7 +77,7 @@ export default function UseCases() {
           <h1 className="uc-hero__title">Built for the life you actually live.</h1>
           <p className="uc-hero__lead">
             Whether you&rsquo;re building a career, running a business, learning
-            something new or simply trying to stay on top of life, LifeOS shapes
+            something new or simply trying to stay on top of life, OneOS shapes
             itself around you — not the other way round.
           </p>
           <ul className="uc-hero__tags" aria-hidden="true">
@@ -91,11 +91,11 @@ export default function UseCases() {
         </Container>
       </section>
 
-      {/* ---- A day with LifeOS ----------------------------------------- */}
+      {/* ---- A day with OneOS ----------------------------------------- */}
       <section className="section">
         <Container>
           <div className="uc-day__head">
-            <span className="eyebrow">A day with LifeOS</span>
+            <span className="eyebrow">A day with OneOS</span>
             <h2 className="uc-day__title">
               Picture an ordinary day — only smoother
             </h2>
@@ -120,7 +120,7 @@ export default function UseCases() {
             <span className="eyebrow">However you live</span>
             <h2 className="uc-personas__title">One assistant, every kind of life</h2>
             <p className="uc-personas__text">
-              Same LifeOS, shaped to what your days demand. A few of the people
+              Same OneOS, shaped to what your days demand. A few of the people
               it&rsquo;s built for:
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function UseCases() {
 
       <CtaBand
         title="Find your fit in minutes"
-        text="See how LifeOS shapes itself around your day — start free today."
+        text="See how OneOS shapes itself around your day — start free today."
         secondaryLabel="Explore Features"
         secondaryTo="/features"
       />

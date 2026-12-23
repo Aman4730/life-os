@@ -3,7 +3,7 @@ import "./ScoreRing.css";
 /**
  * Reusable circular score gauge (SVG). The arc animates from empty to its
  * target on first paint via CSS; with reduced-motion it simply renders full.
- * Gradient stroke defaults to the LifeOS gold; pass `stroke` for a solid tint.
+ * Gradient stroke defaults to the OneOS gold; pass `stroke` for a solid tint.
  *
  * @param {number} value    0–100 fill percentage.
  * @param {number} size     Diameter in px.

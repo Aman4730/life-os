@@ -25,7 +25,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero__subtitle">
-            LifeOS remembers everything, understands what you need, and
+            OneOS remembers everything, understands what you need, and
             proactively helps you manage your entire life.
           </p>
 

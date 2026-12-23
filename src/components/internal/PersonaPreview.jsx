@@ -4,7 +4,7 @@ import "./PersonaPreview.css";
 
 /**
  * Compact, per-persona product-UI snippets for the Use Cases page. Each variant
- * is a small, realistic LifeOS surface — enough to make the use case feel real
+ * is a small, realistic OneOS surface — enough to make the use case feel real
  * without overcrowding the card. Tint is inherited from the card's tint-* class.
  */
 export default function PersonaPreview({ variant }) {

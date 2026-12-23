@@ -34,11 +34,11 @@ export const featureDetails = {
     name: "AI Assistant",
     hero: {
       title: "A personal AI that actually gets you",
-      lead: "The LifeOS Assistant understands your context across every part of your life — so it can answer, organize and act on your behalf, not just chat.",
+      lead: "The OneOS Assistant understands your context across every part of your life — so it can answer, organize and act on your behalf, not just chat.",
     },
     what: {
-      title: "What is the LifeOS AI Assistant?",
-      body: "It's the intelligent layer that sits on top of your entire LifeOS — your tasks, notes, events, finances and more. Because it draws on one shared memory, every answer is grounded in your real life instead of generic guesses. Ask in plain language and it responds with something you can use right away.",
+      title: "What is the OneOS AI Assistant?",
+      body: "It's the intelligent layer that sits on top of your entire OneOS — your tasks, notes, events, finances and more. Because it draws on one shared memory, every answer is grounded in your real life instead of generic guesses. Ask in plain language and it responds with something you can use right away.",
     },
     capabilities: {
       eyebrow: "What It Can Do",
@@ -72,7 +72,7 @@ export const featureDetails = {
     },
     cta: {
       title: "Meet your new assistant",
-      text: "Start free and let LifeOS handle the busywork so you can focus on what matters.",
+      text: "Start free and let OneOS handle the busywork so you can focus on what matters.",
     },
   },
 
@@ -87,13 +87,13 @@ export const featureDetails = {
     },
     what: {
       title: "What is Memory OS?",
-      body: "It's your private, personal knowledge base that quietly captures the things worth remembering and connects them together. Instead of scattering notes across a dozen apps, Memory OS keeps one continuous thread of your life that every LifeOS feature — and the Assistant — can draw on.",
+      body: "It's your private, personal knowledge base that quietly captures the things worth remembering and connects them together. Instead of scattering notes across a dozen apps, Memory OS keeps one continuous thread of your life that every OneOS feature — and the Assistant — can draw on.",
     },
     capabilities: {
       eyebrow: "How It Works",
       title: "Capture, connect, recall",
       items: [
-        { icon: Layers, title: "Captures effortlessly", desc: "Save notes, facts and moments in a tap — or let LifeOS do it." },
+        { icon: Layers, title: "Captures effortlessly", desc: "Save notes, facts and moments in a tap — or let OneOS do it." },
         { icon: Link2, title: "Connects the dots", desc: "Related people, events and notes link automatically." },
         { icon: Search, title: "Instant recall", desc: "Find anything with natural-language search in seconds." },
         { icon: Clock, title: "Keeps continuity", desc: "Picks up context across days, weeks and conversations." },
@@ -121,7 +121,7 @@ export const featureDetails = {
     },
     cta: {
       title: "Give your life a memory",
-      text: "Start free and let LifeOS remember the details so you don't have to.",
+      text: "Start free and let OneOS remember the details so you don't have to.",
     },
   },
 
@@ -136,7 +136,7 @@ export const featureDetails = {
     },
     what: {
       title: "What is Tasks & Plan?",
-      body: "It's where your intentions become an achievable day. Capture tasks the moment they appear, let LifeOS help you prioritize and schedule them, and follow a plan that adapts as things change. No more juggling lists across apps or wondering what to do next.",
+      body: "It's where your intentions become an achievable day. Capture tasks the moment they appear, let OneOS help you prioritize and schedule them, and follow a plan that adapts as things change. No more juggling lists across apps or wondering what to do next.",
     },
     capabilities: {
       eyebrow: "What You Can Do",
@@ -153,7 +153,7 @@ export const featureDetails = {
     demo: {
       eyebrow: "See It In Action",
       title: "Your day, planned in seconds",
-      body: "LifeOS lays out a focused plan from your tasks and calendar, balancing priorities with the time you actually have — then keeps it in sync as your day unfolds.",
+      body: "OneOS lays out a focused plan from your tasks and calendar, balancing priorities with the time you actually have — then keeps it in sync as your day unfolds.",
       points: [
         "Auto-balanced daily plan",
         "Priorities front and center",
@@ -184,8 +184,8 @@ export const featureDetails = {
       lead: "Wellness helps you build better routines and healthier habits around everything else you do — with gentle, personalized guidance and progress you can see.",
     },
     what: {
-      title: "What is Wellness in LifeOS?",
-      body: "It's a lifestyle layer that connects how you feel with how you plan. By understanding your routines and energy across the day, LifeOS helps you protect time for what keeps you well — movement, rest and focus — so productivity and balance support each other instead of competing.",
+      title: "What is Wellness in OneOS?",
+      body: "It's a lifestyle layer that connects how you feel with how you plan. By understanding your routines and energy across the day, OneOS helps you protect time for what keeps you well — movement, rest and focus — so productivity and balance support each other instead of competing.",
     },
     capabilities: {
       eyebrow: "What It Covers",
@@ -219,7 +219,7 @@ export const featureDetails = {
     },
     cta: {
       title: "Build a healthier rhythm",
-      text: "Start free and let LifeOS help you keep balance while you get things done.",
+      text: "Start free and let OneOS help you keep balance while you get things done.",
     },
   },
 };

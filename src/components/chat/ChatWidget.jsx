@@ -170,7 +170,7 @@ function ChatWidgetInner() {
         className={`chat-panel ${open ? "chat-panel--open" : ""}`}
         role="dialog"
         aria-modal="false"
-        aria-label={`${settings.name}, your LifeOS assistant`}
+        aria-label={`${settings.name}, your OneOS assistant`}
         aria-hidden={!open}
       >
         <ChatHeader
@@ -210,7 +210,7 @@ function ChatWidgetInner() {
         type="button"
         className={`chat-launcher ${open ? "chat-launcher--hidden" : ""}`}
         onClick={openPanel}
-        aria-label={`Open ${settings.name}, your LifeOS assistant`}
+        aria-label={`Open ${settings.name}, your OneOS assistant`}
       >
         <span className="chat-launcher__bot" aria-hidden="true">
           <AssistantAvatar size={36} />

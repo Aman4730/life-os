@@ -11,7 +11,7 @@ export default function BuiltAroundLife() {
         <SectionHeading
           eyebrow="For Everyday Life"
           title="Built around your life."
-          subtitle="However your days are shaped, LifeOS adapts to the areas that matter most to you."
+          subtitle="However your days are shaped, OneOS adapts to the areas that matter most to you."
           as="h2"
         />
 

@@ -15,6 +15,7 @@ import {
 import Container from "../../components/ui/Container";
 import Button from "../../components/ui/Button";
 import { footerContact } from "../../data/footer";
+import { postJson } from "../../lib/postJson";
 import "./Contact.css";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -23,7 +24,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
    interaction that helps people who don't know where to start. Purely
    client-side; no routing or backend behaviour is attached. */
 const topics = [
-  { id: "product", icon: HelpCircle, label: "Product question", hint: "How LifeOS works" },
+  { id: "product", icon: HelpCircle, label: "Product question", hint: "How OneOS works" },
   { id: "partnership", icon: Handshake, label: "Partnership", hint: "Build together" },
   { id: "press", icon: Newspaper, label: "Press", hint: "Media & stories" },
   { id: "general", icon: MessageSquare, label: "General inquiry", hint: "Anything else" },
@@ -91,7 +92,7 @@ export default function Contact() {
     return next;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (status === "submitting") return;
     const next = validate();
@@ -100,10 +101,19 @@ export default function Contact() {
       setFormError("Please fix the highlighted fields and try again.");
       return;
     }
-    // Frontend-only: no backend/email service is wired up. We surface a brief
-    // sending state, then a success confirmation. Nothing is transmitted.
     setStatus("submitting");
-    setTimeout(() => setStatus("success"), 900);
+    try {
+      await postJson("/api/contact", {
+        name: form.name,
+        email: form.email,
+        subject: form.subject,
+        message: form.message,
+      });
+      setStatus("success");
+    } catch (err) {
+      setStatus("idle");
+      setFormError(err.message);
+    }
   };
 
   const firstName = form.name.trim().split(" ")[0] || "there";

@@ -12,7 +12,7 @@ export default function HowItWorks() {
       <Container>
         <SectionHeading
           eyebrow="How It Works"
-          title="How LifeOS works."
+          title="How OneOS works."
           subtitle="Three simple steps turn scattered information into everyday clarity."
           as="h2"
         />

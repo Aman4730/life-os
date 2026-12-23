@@ -6,10 +6,12 @@ import {
 } from "./ChatSettingsContext";
 
 /**
- * Holds the live, user-editable chat settings (name, icon, theme). Overrides
- * the code defaults from config/assistant.js and persists to localStorage, so
- * a visitor's choices stick for them. To change the default for everyone, edit
- * config/assistant.js.
+ * Holds the applied chat settings (name, icon, theme) that the rest of the
+ * widget (header, aria-labels, accent color) reads from. Overrides the code
+ * defaults from config/assistant.js. Nothing here changes until the settings
+ * panel's Save button calls `save(draft)` — the panel keeps its own local
+ * draft while editing, so an unsaved edit never leaks into the live widget.
+ * To change the default for everyone, edit config/assistant.js.
  */
 export default function ChatSettingsProvider({ children }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
@@ -26,16 +28,14 @@ export default function ChatSettingsProvider({ children }) {
   }, []);
 
   const value = useMemo(() => {
-    const update = (patch) =>
-      setSettings((prev) => {
-        const next = { ...prev, ...patch };
-        try {
-          localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
-        } catch {
-          /* storage may be unavailable */
-        }
-        return next;
-      });
+    const save = (next) => {
+      setSettings(next);
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+      } catch {
+        /* storage may be unavailable */
+      }
+    };
 
     const reset = () => {
       try {
@@ -46,7 +46,7 @@ export default function ChatSettingsProvider({ children }) {
       setSettings(DEFAULT_SETTINGS);
     };
 
-    return { settings, update, reset };
+    return { settings, save, reset };
   }, [settings]);
 
   return (

@@ -17,11 +17,7 @@
   transform: scale(1.05);
 }
 
-/*
- * On dark backgrounds the video's multiply blend would darken the mark into the
- * surface. A light chip behind it restores the same light-surface blend the mark
- * is designed for, so the animation stays crisp (e.g. the LessManaging hub).
- */
+/* A light chip behind the mark keeps it legible on dark backgrounds. */
 .logo__mark--on-dark {
   overflow: visible;
 }
@@ -35,54 +31,18 @@
   box-shadow: var(--shadow-sm);
 }
 
-.logo__mark--on-dark .logo__video,
-.logo__mark--on-dark .logo__mark-svg {
+.logo__mark--on-dark .logo__img {
   z-index: 1;
 }
 
-/*
- * Animated mark. The source clip has a solid light-grey background; brightening
- * it to pure white and compositing with `multiply` blends that background into
- * the (light) navbar/hero behind it, leaving only the metallic infinity + its
- * moving highlight. No layout shift — the box keeps the original mark footprint.
- */
-.logo__video {
-  /*
-   * The infinity occupies x:5.8–92.5%, y:1.7–86.9% of the source frame
-   * (aspect ≈1.81, matched by the mark box). These offsets map that region
-   * onto the box with a small margin so the full mark stays visible — never
-   * clipped left/right/top/bottom — while overflow trims only the (blended-
-   * out) grey frame edges.
-   */
-  position: absolute;
-  top: 4%;
-  left: 0;
-  width: 102%;
-  height: 103.5%;
-  object-fit: cover;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  filter: brightness(1.19) contrast(1.04);
-  /*
-   * Force the blended video onto its own GPU compositing layer. Without this,
-   * mobile Safari (iOS) defers painting a mix-blend-mode video until some other
-   * repaint occurs — so the mark stayed blank on first load and only appeared
-   * after navigating/scrolling. Promoting the layer makes it paint immediately
-   * and consistently on first paint, desktop and mobile alike.
-   */
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  will-change: transform;
-}
-
-/* Static fallback (reduced motion) fills the infinity-shaped box. */
-.logo__mark-svg {
+/* Mark image — `contain` keeps the official logo's proportions in the box. */
+.logo__img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .logo__wordmark {

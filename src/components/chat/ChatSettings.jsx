@@ -1,16 +1,46 @@
-import { RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, RotateCcw } from "lucide-react";
 import AssistantAvatar from "./AssistantAvatar";
-import { useChatSettings, ACCENTS, ICON_PRESETS } from "./ChatSettingsContext";
+import {
+  useChatSettings,
+  ACCENTS,
+  ICON_PRESETS,
+  DEFAULT_SETTINGS,
+} from "./ChatSettingsContext";
+
+const SAVED_MESSAGE_MS = 2000;
 
 /**
  * In-chat settings: rename the assistant, pick its icon (or a custom image
- * URL) and choose a theme accent. Changes apply instantly and are saved to the
- * browser (localStorage).
+ * URL) and choose a theme accent. Edits only touch a local draft — the live
+ * widget (header name, avatar, accent) keeps showing the last *saved* state
+ * until "Save changes" is clicked. Closing this panel without saving discards
+ * the draft (it's local state, so it simply unmounts).
  */
 export default function ChatSettings() {
-  const { settings, update, reset } = useChatSettings();
-  const isImage = settings.avatar && typeof settings.avatar === "object";
-  const imageUrl = isImage ? settings.avatar.image : "";
+  const { settings, save, reset } = useChatSettings();
+  const [draft, setDraft] = useState(settings);
+  const isImage = draft.avatar && typeof draft.avatar === "object";
+  const imageUrl = isImage ? draft.avatar.image : "";
+
+  const [justSaved, setJustSaved] = useState(false);
+  const savedTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(savedTimer.current), []);
+
+  const update = (patch) => setDraft((prev) => ({ ...prev, ...patch }));
+
+  const handleSave = () => {
+    save(draft);
+    setJustSaved(true);
+    clearTimeout(savedTimer.current);
+    savedTimer.current = setTimeout(() => setJustSaved(false), SAVED_MESSAGE_MS);
+  };
+
+  const handleReset = () => {
+    reset();
+    setDraft(DEFAULT_SETTINGS);
+  };
 
   const setImage = (url) => {
     const v = url.trim();
@@ -28,7 +58,7 @@ export default function ChatSettings() {
           id="cs-name"
           className="chat-settings__input"
           type="text"
-          value={settings.name}
+          value={draft.name}
           maxLength={24}
           placeholder="e.g. Aria"
           autoComplete="off"
@@ -45,10 +75,10 @@ export default function ChatSettings() {
               key={p.id}
               type="button"
               className={`chat-settings__icon ${
-                settings.avatar === p.id ? "is-active" : ""
+                draft.avatar === p.id ? "is-active" : ""
               }`}
               onClick={() => update({ avatar: p.id })}
-              aria-pressed={settings.avatar === p.id}
+              aria-pressed={draft.avatar === p.id}
             >
               <span className="chat-settings__icon-av">
                 <AssistantAvatar size={26} override={p.id} />
@@ -76,11 +106,11 @@ export default function ChatSettings() {
               key={a.id}
               type="button"
               className={`chat-settings__accent ${
-                settings.accent === a.id ? "is-active" : ""
+                draft.accent === a.id ? "is-active" : ""
               }`}
               style={{ "--sw": a.color, "--sw2": a.strong }}
               onClick={() => update({ accent: a.id })}
-              aria-pressed={settings.accent === a.id}
+              aria-pressed={draft.accent === a.id}
               aria-label={a.label}
               title={a.label}
             >
@@ -90,13 +120,30 @@ export default function ChatSettings() {
         </div>
       </div>
 
-      <button type="button" className="chat-settings__reset" onClick={reset}>
-        <RotateCcw size={14} /> Reset to default
-      </button>
+      <div className="chat-settings__actions">
+        <button
+          type="button"
+          className={`chat-settings__save ${justSaved ? "is-saved" : ""}`}
+          onClick={handleSave}
+        >
+          <span className="chat-settings__save-label">
+            {justSaved ? (
+              <>
+                <Check size={14} /> Saved
+              </>
+            ) : (
+              "Save changes"
+            )}
+          </span>
+        </button>
+        <button type="button" className="chat-settings__reset" onClick={handleReset}>
+          <RotateCcw size={14} /> Reset to default
+        </button>
+      </div>
 
       <p className="chat-settings__note">
-        Saved in this browser. To change the default for everyone, edit
-        <code> src/config/assistant.js</code>.
+        Changes apply once saved, and stick in this browser. To change the
+        default for everyone, edit <code>src/config/assistant.js</code>.
       </p>
     </div>
   );

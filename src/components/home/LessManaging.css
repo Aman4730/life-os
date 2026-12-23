@@ -65,7 +65,7 @@
 
 /* Scattered on purpose — each chip sits at a slightly different angle to feel
    disconnected. Hovering any chip "straightens" it, a small hint of the order
-   LifeOS brings. */
+   OneOS brings. */
 .lm__chip:nth-child(1) { transform: rotate(-2.5deg); }
 .lm__chip:nth-child(2) { transform: rotate(1.8deg); }
 .lm__chip:nth-child(3) { transform: rotate(-1.2deg); }

@@ -9,8 +9,8 @@ const sections = [
     id: "introduction",
     title: "1. Introduction",
     body: [
-      "This Privacy Policy explains how LifeOS (“LifeOS”, “we”, “us” or “our”) collects, uses, and protects information when you use our website and products.",
-      "By using LifeOS, you agree to the practices described in this policy. If you do not agree, please discontinue use of the service.",
+      "This Privacy Policy explains how OneOS (“OneOS”, “we”, “us” or “our”) collects, uses, and protects information when you use our website and products.",
+      "By using OneOS, you agree to the practices described in this policy. If you do not agree, please discontinue use of the service.",
     ],
   },
   {
@@ -22,7 +22,7 @@ const sections = [
     ],
     list: [
       "Account information you provide (e.g. name, email).",
-      "Content you choose to store in LifeOS (tasks, notes, events).",
+      "Content you choose to store in OneOS (tasks, notes, events).",
       "Usage and device data (e.g. browser type, interactions).",
     ],
   },
@@ -30,7 +30,7 @@ const sections = [
     id: "how-we-use-information",
     title: "3. How We Use Information",
     body: [
-      "We use the information we collect to operate, maintain, and improve LifeOS, and to communicate with you about the service.",
+      "We use the information we collect to operate, maintain, and improve OneOS, and to communicate with you about the service.",
     ],
     list: [
       "To provide and personalize core product features.",
@@ -134,7 +134,7 @@ export default function PrivacyPolicy() {
           {/* Content */}
           <div className="legal__content">
             <p className="legal__intro-note">
-              This document is provided for transparency about how LifeOS handles
+              This document is provided for transparency about how OneOS handles
               your information. Company-specific legal details (registered entity,
               address, and jurisdiction) will be finalized before public launch.
             </p>

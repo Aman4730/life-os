@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:ai": "netlify functions:serve & vite",
+    "dev:server": "npm --prefix server run start:dev",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"

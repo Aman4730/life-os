@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Check, Sparkles, ShieldCheck, Zap, CircleCheckBig } from "lucide-react";
 import Container from "../../components/ui/Container";
 import Button from "../../components/ui/Button";
+import DotsLoader from "../../components/ui/DotsLoader";
+import { postJson } from "../../lib/postJson";
 import "./GetStarted.css";
 
 const benefits = [
@@ -19,6 +21,9 @@ export default function GetStarted() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [alreadyRegistered, setAlreadyRegistered] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState("");
 
   const update = (field) => (e) => {
     setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -32,15 +37,24 @@ export default function GetStarted() {
     return next;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const next = validate();
     if (Object.keys(next).length) {
       setErrors(next);
       return;
     }
-    // No backend wired up — confirm locally.
-    setSubmitted(true);
+    setServerError("");
+    setSubmitting(true);
+    try {
+      const data = await postJson("/api/early-access", form);
+      setAlreadyRegistered(Boolean(data.alreadyRegistered));
+      setSubmitted(true);
+    } catch (err) {
+      setServerError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -50,7 +64,7 @@ export default function GetStarted() {
         <div className="get-started__aside">
           <span className="eyebrow">Become a Founder</span>
           <h1 className="get-started__title">
-            Start your journey with LifeOS
+            Start your journey with OneOS
           </h1>
           <p className="get-started__lead">
             Join thousands of early supporters and be among the first to run
@@ -75,11 +89,20 @@ export default function GetStarted() {
               <span className="get-started__success-icon">
                 <Check size={30} aria-hidden="true" />
               </span>
-              <h2>You're on the list!</h2>
+              <h2>{alreadyRegistered ? "You're already on the list!" : "You're on the list!"}</h2>
               <p>
-                Thanks{form.name ? `, ${form.name.split(" ")[0]}` : ""} — we'll
-                email <strong>{form.email}</strong> as soon as your early access
-                is ready.
+                {alreadyRegistered ? (
+                  <>
+                    Looks like <strong>{form.email}</strong> already requested early
+                    access — we've updated your details and you're all set.
+                  </>
+                ) : (
+                  <>
+                    Thanks{form.name ? `, ${form.name.split(" ")[0]}` : ""} — we'll
+                    email <strong>{form.email}</strong> as soon as your early access
+                    is ready.
+                  </>
+                )}
               </p>
               <Button to="/" variant="outline">
                 Back to Home
@@ -123,7 +146,7 @@ export default function GetStarted() {
                 </div>
 
                 <div className="field">
-                  <label htmlFor="gs-focus">What will you use LifeOS for?</label>
+                  <label htmlFor="gs-focus">What will you use OneOS for?</label>
                   <select id="gs-focus" value={form.focus} onChange={update("focus")}>
                     <option value="">Select an option (optional)</option>
                     <option>Personal productivity</option>
@@ -134,8 +157,19 @@ export default function GetStarted() {
                   </select>
                 </div>
 
-                <Button type="submit" fullWidth size="lg">
-                  Get Early Access
+                {serverError && (
+                  <p className="field__error" role="alert">
+                    {serverError}
+                  </p>
+                )}
+                <Button
+                  type="submit"
+                  fullWidth
+                  size="lg"
+                  disabled={submitting}
+                  rightIcon={submitting ? <DotsLoader /> : undefined}
+                >
+                  {submitting ? "Submitting" : "Get Early Access"}
                 </Button>
                 <p className="get-started__legal">
                   By joining you agree to receive occasional product updates. No

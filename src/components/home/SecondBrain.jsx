@@ -18,7 +18,7 @@ export default function SecondBrain() {
             It's your second brain.
           </h2>
           <p className="second-brain__text">
-            LifeOS connects your digital life, remembers what matters, and helps
+            OneOS connects your digital life, remembers what matters, and helps
             you do more.
           </p>
           <Button

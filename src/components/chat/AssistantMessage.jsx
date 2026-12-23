@@ -33,7 +33,7 @@ export default function AssistantMessage({
             <a
               className="chat-image__download"
               href={message.imageUrl}
-              download={`lifeos-image-${message.id}.png`}
+              download={`oneos-image-${message.id}.png`}
               onClick={(e) => e.stopPropagation()}
               aria-label="Download image"
               title="Download image"

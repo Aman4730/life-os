@@ -1,5 +1,5 @@
 /**
- * Knowledge base for the LifeOS Assistant.
+ * Knowledge base for the OneOS Assistant.
  *
  * The assistant is intentionally backend-free: replies are matched from these
  * intents by keyword, so it works instantly on a static deploy with no API key
@@ -23,7 +23,7 @@ export const suggestedQuestions = [
   { label: "What should I focus on today?", intent: "focus" },
   { label: "Help me build a better routine", intent: "routine" },
   { label: "🎨 Design a calm desktop wallpaper" },
-  { label: "Explore LifeOS features", intent: "features" },
+  { label: "Explore OneOS features", intent: "features" },
 ];
 
 export const intents = [
@@ -110,10 +110,10 @@ Rebalancing usually means doing *less*, not more — and doing it deliberately.`
   /* ---- Product intents ---------------------------------------------- */
   {
     id: "about",
-    keywords: ["about", "what is", "lifeos", "who are you", "kya hai", "company", "mission"],
+    keywords: ["about", "what is", "oneos", "lifeos", "who are you", "kya hai", "company", "mission"],
     answer:
-      "LifeOS is one AI operating system for your whole life. It remembers what matters, understands your habits, and proactively helps you manage tasks, memory, wellness, finances and more — so everything works together instead of scattered across a dozen apps.",
-    links: [{ label: "About LifeOS", to: "/about" }],
+      "OneOS is one AI operating system for your whole life. It remembers what matters, understands your habits, and proactively helps you manage tasks, memory, wellness, finances and more — so everything works together instead of scattered across a dozen apps.",
+    links: [{ label: "About OneOS", to: "/about" }],
     actions: [
       { label: "Explore features", intent: "features" },
       { label: "See pricing", intent: "pricing" },
@@ -122,7 +122,7 @@ Rebalancing usually means doing *less*, not more — and doing it deliberately.`
   {
     id: "features",
     keywords: ["feature", "features", "what can", "capabilities", "modules", "product"],
-    answer: `LifeOS brings your life into one connected system. The core pillars:
+    answer: `OneOS brings your life into one connected system. The core pillars:
 
 - **AI Assistant** — plans, drafts and helps in plain language.
 - **Memory OS** — remembers people, dates and details.
@@ -142,7 +142,7 @@ Which one would you like to explore?`,
     id: "ai-assistant",
     keywords: ["ai assistant", "assistant", "ai", "chat"],
     answer:
-      "The AI Assistant is your personal AI that genuinely gets you — ask, plan, create and get help without starting from scratch. Because it shares one memory with the rest of LifeOS, it always has the full picture.",
+      "The AI Assistant is your personal AI that genuinely gets you — ask, plan, create and get help without starting from scratch. Because it shares one memory with the rest of OneOS, it always has the full picture.",
     links: [{ label: "Explore the AI Assistant", to: "/features/ai-assistant" }],
     actions: [{ label: "Other features", intent: "features" }],
   },
@@ -182,14 +182,14 @@ Which one would you like to explore?`,
     id: "use-cases",
     keywords: ["use case", "use cases", "example", "who is it for", "usecase"],
     answer:
-      "LifeOS shapes itself around real life — from busy professionals and entrepreneurs to students, creators and families. See how different people put it to work.",
+      "OneOS shapes itself around real life — from busy professionals and entrepreneurs to students, creators and families. See how different people put it to work.",
     links: [{ label: "View use cases", to: "/use-cases" }],
     actions: [{ label: "Explore features", intent: "features" }],
   },
   {
     id: "pricing",
     keywords: ["price", "pricing", "cost", "plan", "plans", "subscription", "free", "trial", "kitna", "paisa", "buy"],
-    answer: `Pricing is simple and transparent — start free, upgrade when LifeOS becomes where you run your life:
+    answer: `Pricing is simple and transparent — start free, upgrade when OneOS becomes where you run your life:
 
 - **Free** — the essentials to get going.
 - **Personal** — your whole life, connected (recommended).
@@ -225,7 +225,7 @@ You can see everything included on the pricing page.`,
     id: "blog",
     keywords: ["blog", "article", "articles", "read", "guide", "guides", "news"],
     answer:
-      "Our blog is full of guides and stories on living well with technology and getting more from LifeOS.",
+      "Our blog is full of guides and stories on living well with technology and getting more from OneOS.",
     links: [{ label: "Read the blog", to: "/blog" }],
     actions: [{ label: "Explore features", intent: "features" }],
   },
@@ -233,7 +233,7 @@ You can see everything included on the pricing page.`,
     id: "privacy",
     keywords: ["privacy", "data", "secure", "security", "safe", "encrypt", "private"],
     answer:
-      "Privacy is built in, not bolted on. Your memory stays private, encrypted and fully yours — you always decide what LifeOS remembers, and you can export or delete it anytime.",
+      "Privacy is built in, not bolted on. Your memory stays private, encrypted and fully yours — you always decide what OneOS remembers, and you can export or delete it anytime.",
     links: [
       { label: "Privacy Policy", to: "/privacy" },
       { label: "Terms of Service", to: "/terms" },
@@ -244,10 +244,10 @@ You can see everything included on the pricing page.`,
     id: "community",
     keywords: ["community", "social", "follow", "twitter", "linkedin", "instagram"],
     answer:
-      "Come say hi — we share ideas, updates and behind-the-scenes on building LifeOS.",
+      "Come say hi — we share ideas, updates and behind-the-scenes on building OneOS.",
     links: [
-      { label: "LifeOS on X", href: "https://x.com/lifeos", external: true },
-      { label: "LifeOS on LinkedIn", href: "https://www.linkedin.com/company/lifeos", external: true },
+      { label: "OneOS on X", href: "https://x.com/lifeos", external: true },
+      { label: "OneOS on LinkedIn", href: "https://www.linkedin.com/company/lifeos", external: true },
     ],
     actions: [{ label: "Read the blog", intent: "blog" }],
   },

@@ -3,7 +3,7 @@ import LogoMark from "../ui/LogoMark";
 import "./EcosystemDiagram.css";
 
 /**
- * The LifeOS product ecosystem: five domains orbiting one shared memory, wired
+ * The OneOS product ecosystem: five domains orbiting one shared memory, wired
  * together with connectors. On narrow screens it reflows to a hub + stacked
  * list (connectors hidden) so it stays legible without horizontal scroll.
  *
@@ -19,7 +19,7 @@ const nodes = [
 
 export default function EcosystemDiagram() {
   return (
-    <div className="ecosystem" role="img" aria-label="LifeOS connects AI Assistant, Memory OS, LifeScore, Wellness and Tasks & Planning around one shared memory">
+    <div className="ecosystem" role="img" aria-label="OneOS connects AI Assistant, Memory OS, LifeScore, Wellness and Tasks & Planning around one shared memory">
       {/* Connectors (hidden on mobile via CSS) */}
       <svg
         className="ecosystem__wires"

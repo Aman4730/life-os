@@ -23,7 +23,7 @@ const showcases = [
     tint: "blue",
     title: "An assistant that actually knows you",
     description:
-      "Ask, plan, draft and decide in plain language. Because it shares one memory with the rest of LifeOS, it always has the full picture — not just this one chat.",
+      "Ask, plan, draft and decide in plain language. Because it shares one memory with the rest of OneOS, it always has the full picture — not just this one chat.",
     points: [
       "Understands context across your whole life",
       "Turns intent into action, not just answers",
@@ -54,7 +54,7 @@ const showcases = [
     tint: "purple",
     title: "Plans that organize themselves",
     description:
-      "Turn scattered intentions into a clear day. LifeOS prioritizes, protects your focus and keeps the week balanced around what matters.",
+      "Turn scattered intentions into a clear day. OneOS prioritizes, protects your focus and keeps the week balanced around what matters.",
     points: [
       "One plan for work and life",
       "Focus time protected automatically",
@@ -69,7 +69,7 @@ const showcases = [
     tint: "red",
     title: "Balance you can feel, not just track",
     description:
-      "Movement, focus and rest in one calm view. LifeOS nudges better routines gently — no guilt, no noise, just steady momentum.",
+      "Movement, focus and rest in one calm view. OneOS nudges better routines gently — no guilt, no noise, just steady momentum.",
     points: [
       "Move, focus and rest at a glance",
       "Habits that build on themselves",
@@ -85,7 +85,7 @@ const showcases = [
     tint: "orange",
     title: "The bigger picture, in one number",
     description:
-      "LifeScore turns everything LifeOS understands into a simple, private measure of how balanced life feels — and where a little attention goes furthest.",
+      "LifeScore turns everything OneOS understands into a simple, private measure of how balanced life feels — and where a little attention goes furthest.",
     points: [
       "A high-level view across every area",
       "Trends that reveal what's working",
@@ -107,12 +107,12 @@ export default function Features() {
       <section className="features-hero">
         <Container className="features-hero__inner">
           <div className="features-hero__copy">
-            <span className="eyebrow">The LifeOS ecosystem</span>
+            <span className="eyebrow">The OneOS ecosystem</span>
             <h1 className="features-hero__title">
               Everything your life needs. Connected.
             </h1>
             <p className="features-hero__subtitle">
-              LifeOS brings AI, memory, planning, wellness and personal context
+              OneOS brings AI, memory, planning, wellness and personal context
               together in one intelligent system — so every part works with the
               others, not in isolation.
             </p>

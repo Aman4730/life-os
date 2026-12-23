@@ -40,7 +40,7 @@ export default function ConnectedSystem() {
             <SectionHeading
               eyebrow="Everything Connected"
               title="One system. Your whole life."
-              subtitle="LifeOS brings the important parts of your life together, so you can spend less time managing everything and more time living it."
+              subtitle="OneOS brings the important parts of your life together, so you can spend less time managing everything and more time living it."
               align="left"
               as="h2"
             />
@@ -69,7 +69,7 @@ export default function ConnectedSystem() {
 
             <div className="cs__hub" aria-hidden="true">
               <LogoMark size={30} className="cs__hub-mark" />
-              <span className="cs__hub-label">LifeOS</span>
+              <span className="cs__hub-label">OneOS</span>
             </div>
 
             <ul className="cs__nodes">

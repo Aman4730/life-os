@@ -47,7 +47,7 @@ export const lifeAreas = [
   { icon: Wallet, tint: "purple", title: "Money", desc: "Stay aware of where your time and money are going." },
 ];
 
-/* "How LifeOS works." */
+/* "How OneOS works." */
 export const workSteps = [
   {
     step: "01",
@@ -60,7 +60,7 @@ export const workSteps = [
     step: "02",
     icon: Sparkles,
     title: "Understand",
-    desc: "LifeOS connects the context behind your information.",
+    desc: "OneOS connects the context behind your information.",
     detail: "It links the people, dates and projects automatically.",
   },
   {
@@ -82,7 +82,7 @@ export const memoryItems = [
   { icon: CalendarCheck, tint: "blue", title: "Plans you've made", example: "Commitments and what comes next" },
 ];
 
-/* "Made for real life." — a day with LifeOS. */
+/* "Made for real life." — a day with OneOS. */
 export const dayMoments = [
   {
     icon: Sunrise,

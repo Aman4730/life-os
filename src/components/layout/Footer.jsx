@@ -6,7 +6,7 @@ import { footerColumns, footerContact } from "../../data/footer";
 import "./Footer.css";
 
 /* Inline brand marks (lucide dropped social icons; these stay dependency-free).
-   Update the hrefs with LifeOS's real handles. */
+   Update the hrefs with OneOS's real handles. */
 const socials = [
   {
     label: "X",
@@ -42,7 +42,7 @@ export default function Footer() {
                 key={s.label}
                 href={s.href}
                 className="footer__social-link"
-                aria-label={`LifeOS on ${s.label}`}
+                aria-label={`OneOS on ${s.label}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -97,7 +97,7 @@ export default function Footer() {
       </Container>
 
       <Container className="footer__bottom">
-        <p>© {year} LifeOS. All rights reserved.</p>
+        <p>© {year} OneOS. All rights reserved.</p>
         <p className="footer__legal">
           <Link to="/privacy" className="footer__link">
             Privacy

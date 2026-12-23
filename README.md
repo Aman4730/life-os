@@ -1,6 +1,6 @@
-# LifeOS — Marketing Website
+# OneOS — Marketing Website
 
-Production-grade marketing site for **LifeOS**, built with **Vite + React**.
+Production-grade marketing site for **OneOS**, built with **Vite + React**.
 The landing page is a faithful recreation of the provided design reference; all
 other pages extend the same design system.
 

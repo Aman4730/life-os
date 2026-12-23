@@ -18,7 +18,7 @@ import Newsletter from "../../components/home/Newsletter";
 export default function Home() {
   return (
     <>
-      {/* What LifeOS is */}
+      {/* What OneOS is */}
       <Hero />
       <TrustedBy />
       <FeaturesGrid />
@@ -43,10 +43,10 @@ export default function Home() {
       {/* Get started */}
       <CtaBand
         title="Your life deserves one place."
-        text="Bring your tasks, memories, plans and priorities together with LifeOS."
+        text="Bring your tasks, memories, plans and priorities together with OneOS."
         primaryLabel="Get Started"
         primaryTo="/get-started"
-        secondaryLabel="Explore LifeOS"
+        secondaryLabel="Explore OneOS"
         secondaryTo="/features"
       />
       <Newsletter />

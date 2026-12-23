@@ -3,12 +3,12 @@ import LogoMark from "./LogoMark";
 import "./Logo.css";
 
 /**
- * LifeOS brand lockup: animated infinity logomark + wordmark, linking home.
- * The animated mark itself lives in {@link LogoMark} (reused across the site);
+ * OneOS brand lockup: infinity logomark + wordmark, linking home.
+ * The mark itself lives in {@link LogoMark} (reused across the site);
  * this component adds the wordmark and the home link.
  *
  * @param {"dark"|"light"} variant  Text colour treatment for the wordmark.
- * @param {boolean} withWordmark    Render the "LifeOS" text next to the mark.
+ * @param {boolean} withWordmark    Render the "OneOS" text next to the mark.
  * @param {number} size             Mark height in px (wordmark scales with it).
  */
 export default function Logo({
@@ -21,7 +21,7 @@ export default function Logo({
     <Link
       to="/"
       className={`logo logo--${variant} ${className}`.trim()}
-      aria-label="LifeOS home"
+      aria-label="OneOS home"
     >
       <LogoMark size={size} />
 
@@ -30,7 +30,7 @@ export default function Logo({
           className="logo__wordmark"
           style={{ fontSize: `${(size * 0.68).toFixed(1)}px` }}
         >
-          Life<span className="logo__wordmark-accent">OS</span>
+          One<span className="logo__wordmark-accent">OS</span>
         </span>
       )}
     </Link>

@@ -86,7 +86,7 @@ export default function LifeScore() {
             <h1 className="ls-hero__title">See the bigger picture.</h1>
             <p className="ls-hero__lead">
               LifeScore gives you a simple, private view of how the important
-              areas of your life are progressing — turning everything LifeOS
+              areas of your life are progressing — turning everything OneOS
               understands into one calm, honest signal.
             </p>
             <div className="ls-hero__actions">

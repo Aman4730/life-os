@@ -1,7 +1,7 @@
 import "./RobotMascot.css";
 
 /**
- * Original friendly robot mascot (inline SVG) for the LifeOS assistant.
+ * Original friendly robot mascot (inline SVG) for the OneOS assistant.
  * Themed navy/gold, with a smiling screen-face; eyes blink and the antenna +
  * chest light pulse via CSS (RobotMascot.css). `size` scales it uniformly.
  */

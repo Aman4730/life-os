@@ -7,6 +7,8 @@ import Button from "../../components/ui/Button";
 import Reveal from "../../components/ui/Reveal";
 import ArticleCard from "../../components/internal/ArticleCard";
 import LifeDesignCover from "../../components/internal/LifeDesignCover";
+import DotsLoader from "../../components/ui/DotsLoader";
+import { postJson } from "../../lib/postJson";
 import "./Blog.css";
 
 /* Placeholder editorial content. Add `image: "…"` to any post to use a real
@@ -18,18 +20,18 @@ const posts = [
     tint: "purple",
     title: "Designing a calmer relationship with your technology",
     excerpt:
-      "The goal was never more apps or more notifications. It was fewer decisions, less friction, and more room to actually live. Here's how we think about calm technology at LifeOS.",
+      "The goal was never more apps or more notifications. It was fewer decisions, less friction, and more room to actually live. Here's how we think about calm technology at OneOS.",
     author: "Nina Kapoor",
     date: "Aug 12, 2026",
     read: "6 min",
     featured: true,
     coverArt: LifeDesignCover,
   },
-  { id: 2, category: "AI", tint: "blue", title: "How LifeOS turns intent into action", excerpt: "From a plain-language ask to something actually done — the shape of a helpful assistant.", author: "Rohan Das", date: "Aug 5, 2026", read: "5 min" },
+  { id: 2, category: "AI", tint: "blue", title: "How OneOS turns intent into action", excerpt: "From a plain-language ask to something actually done — the shape of a helpful assistant.", author: "Rohan Das", date: "Aug 5, 2026", read: "5 min" },
   { id: 3, category: "Memory", tint: "green", title: "The quiet art of never forgetting what matters", excerpt: "Why a connected memory beats another notes app, and how we keep it private.", author: "Sara Iyer", date: "Jul 28, 2026", read: "4 min" },
   { id: 4, category: "Productivity", tint: "orange", title: "Plan less, do more: a saner weekly rhythm", excerpt: "A gentle system for turning intentions into an ordered, unhurried week.", author: "Aarav Mehta", date: "Jul 20, 2026", read: "7 min" },
   { id: 5, category: "Wellness", tint: "red", title: "Small habits, steady momentum", excerpt: "The case for tiny, repeatable routines over dramatic overhauls.", author: "Nina Kapoor", date: "Jul 14, 2026", read: "5 min" },
-  { id: 6, category: "Technology", tint: "blue", title: "Why one shared memory changes everything", excerpt: "The architecture idea at the heart of LifeOS, in plain language.", author: "Rohan Das", date: "Jul 2, 2026", read: "8 min" },
+  { id: 6, category: "Technology", tint: "blue", title: "Why one shared memory changes everything", excerpt: "The architecture idea at the heart of OneOS, in plain language.", author: "Rohan Das", date: "Jul 2, 2026", read: "8 min" },
   { id: 7, category: "AI", tint: "blue", title: "Assistants that respect your attention", excerpt: "Designing AI that helps without hijacking your focus.", author: "Sara Iyer", date: "Jun 24, 2026", read: "4 min" },
   { id: 8, category: "Life Design", tint: "purple", title: "What a balanced life actually means", excerpt: "Balance isn't a perfect score — it's noticing and adjusting.", author: "Aarav Mehta", date: "Jun 15, 2026", read: "6 min" },
 ];
@@ -38,34 +40,76 @@ const CATEGORIES = ["All", "AI", "Life Design", "Productivity", "Memory", "Welln
 
 function NewsletterForm() {
   const [email, setEmail] = useState("");
-  const [done, setDone] = useState(false);
+  // idle | submitting | error | failed | already | success
+  const [status, setStatus] = useState("idle");
+  const [failMessage, setFailMessage] = useState("");
   const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const isSubmitting = status === "submitting";
 
-  // Frontend-only — no backend/newsletter service is connected.
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    if (valid) setDone(true);
+    if (!valid) {
+      setStatus("error");
+      return;
+    }
+    setStatus("submitting");
+    try {
+      const data = await postJson("/api/newsletter", { email });
+      setStatus(data.alreadySubscribed ? "already" : "success");
+    } catch (err) {
+      setFailMessage(err.message);
+      setStatus("failed");
+    }
   };
 
-  return done ? (
-    <p className="blog-news__done" role="status">
-      <Check size={16} /> You&rsquo;re on the list — thanks for subscribing!
-    </p>
-  ) : (
-    <form className="blog-news__form" onSubmit={onSubmit} noValidate>
-      <input
-        type="email"
-        inputMode="email"
-        autoComplete="email"
-        placeholder="you@example.com"
-        aria-label="Email address"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <Button type="submit" variant="secondary" aria-disabled={!valid}>
-        Subscribe
-      </Button>
-    </form>
+  if (status === "success" || status === "already") {
+    return (
+      <p className="blog-news__done" role="status">
+        <Check size={16} />{" "}
+        {status === "already"
+          ? "You're already subscribed — thanks for being here!"
+          : "You're on the list — thanks for subscribing!"}
+      </p>
+    );
+  }
+
+  return (
+    <>
+      <form className="blog-news__form" onSubmit={onSubmit} noValidate>
+        <input
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          aria-label="Email address"
+          value={email}
+          disabled={isSubmitting}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (status !== "idle") setStatus("idle");
+          }}
+          aria-invalid={status === "error"}
+        />
+        <Button
+          type="submit"
+          variant="secondary"
+          disabled={isSubmitting}
+          rightIcon={isSubmitting ? <DotsLoader /> : undefined}
+        >
+          {isSubmitting ? "Subscribing" : "Subscribe"}
+        </Button>
+      </form>
+      {status === "error" && (
+        <p className="blog-news__error" role="alert">
+          Please enter a valid email address.
+        </p>
+      )}
+      {status === "failed" && (
+        <p className="blog-news__error" role="alert">
+          {failMessage}
+        </p>
+      )}
+    </>
   );
 }
 
@@ -85,7 +129,7 @@ export default function Blog() {
       <PageHero
         eyebrow="Blog"
         title="Ideas for a better way to live"
-        subtitle="Product notes, design thinking and guides from the team building LifeOS — on living well with technology, not around it."
+        subtitle="Product notes, design thinking and guides from the team building OneOS — on living well with technology, not around it."
       />
 
       {/* ---- Featured + picks ------------------------------------------ */}
@@ -110,7 +154,7 @@ export default function Blog() {
         <Container>
           <div className="blog-latest__head">
             <SectionHeading
-              eyebrow="Latest from LifeOS"
+              eyebrow="Latest from OneOS"
               title="Fresh thinking, regularly"
               align="left"
             />
@@ -150,7 +194,7 @@ export default function Blog() {
           <Reveal className="blog-news">
             <span className="eyebrow">Stay in the loop</span>
             <h2 className="blog-news__title">
-              Get new ideas from LifeOS in your inbox
+              Get new ideas from OneOS in your inbox
             </h2>
             <p className="blog-news__text">
               Occasional notes on living well with AI. No spam, unsubscribe

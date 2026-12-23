@@ -48,7 +48,7 @@ const PLANS = [
   {
     id: "pro",
     name: "Pro",
-    tagline: "For people who run on LifeOS.",
+    tagline: "For people who run on OneOS.",
     monthly: 999,
     yearly: 9990,
     cta: "Choose Pro",
@@ -84,7 +84,7 @@ const FAQS = [
   },
   {
     q: "Is my data private?",
-    a: "Privacy is core to LifeOS. Your memory is encrypted and never sold, and you decide what LifeOS remembers.",
+    a: "Privacy is core to OneOS. Your memory is encrypted and never sold, and you decide what OneOS remembers.",
   },
   {
     q: "What happens to my data if I leave?",
@@ -92,7 +92,7 @@ const FAQS = [
   },
   {
     q: "Can I upgrade later?",
-    a: "Of course. Start free and upgrade the moment LifeOS becomes the place you run your life from.",
+    a: "Of course. Start free and upgrade the moment OneOS becomes the place you run your life from.",
   },
 ];
 
@@ -117,8 +117,8 @@ export default function Pricing() {
     <>
       <PageHero
         eyebrow="Pricing"
-        title="Choose the LifeOS that fits your life"
-        subtitle="Start free. Upgrade when LifeOS becomes the place you run your life from — simple, honest pricing with no surprises."
+        title="Choose the OneOS that fits your life"
+        subtitle="Start free. Upgrade when OneOS becomes the place you run your life from — simple, honest pricing with no surprises."
       >
         <div className="pricing__toggle" role="group" aria-label="Billing period">
           <button

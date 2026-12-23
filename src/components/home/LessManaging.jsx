@@ -78,7 +78,7 @@ export default function LessManaging() {
             <span className="lm__panel-label lm__panel-label--gold">After</span>
             <div className="lm__hub">
               <LogoMark size={34} onDark className="lm__hub-mark" />
-              <span className="lm__hub-name">One LifeOS</span>
+              <span className="lm__hub-name">OneOS</span>
             </div>
 
             {/* The same scattered pieces — now unified into one orderly,

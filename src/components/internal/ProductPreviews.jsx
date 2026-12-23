@@ -3,7 +3,7 @@ import ScoreRing from "./ScoreRing";
 import "./ProductPreviews.css";
 
 /**
- * Premium, LifeOS-native product-UI previews used on the Features page.
+ * Premium, OneOS-native product-UI previews used on the Features page.
  * Kept separate from the lighter showcases.jsx mocks (which FeatureDetail
  * relies on) so those stay untouched.
  */
@@ -17,7 +17,7 @@ export function AIAssistantPreview() {
           <Bot size={18} />
         </span>
         <span className="aip__id">
-          <strong>LifeOS Assistant</strong>
+          <strong>OneOS Assistant</strong>
           <span className="aip__status">
             <i aria-hidden="true" /> Online
           </span>

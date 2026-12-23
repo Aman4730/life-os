@@ -1,6 +1,6 @@
 /* =========================================================================
-   LifeOS Assistant (Aria) — premium AI chat experience.
-   Built on the LifeOS design system (navy/gold, surfaces, radii, shadows).
+   OneOS Assistant (Aria) — premium AI chat experience.
+   Built on the OneOS design system (navy/gold, surfaces, radii, shadows).
    Anchored bottom-right. The container is click-through; only the launcher,
    panel and (mobile) backdrop are interactive.
    ========================================================================= */
@@ -1116,6 +1116,81 @@
   border-radius: 50%;
   background: linear-gradient(150deg, var(--sw), var(--sw2));
   box-shadow: var(--shadow-xs);
+}
+
+.chat-settings__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.chat-settings__save {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px var(--space-md);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: var(--chat-accent, var(--color-navy-700));
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.chat-settings__save-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Same diagonal shine sweep as the header's "Get Started" button. */
+.chat-settings__save::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chat-settings__save:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.chat-settings__save:hover::after {
+  left: 150%;
+}
+
+.chat-settings__save:active {
+  transform: translateY(0);
+}
+
+.chat-settings__save.is-saved {
+  background: var(--tint-green, #1f9d63);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-settings__save::after {
+    transition: none;
+  }
 }
 
 .chat-settings__reset {

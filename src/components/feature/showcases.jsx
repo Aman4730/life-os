@@ -25,7 +25,7 @@ export function ChatMock() {
         <span className="mock__badge">
           <MessageSquare size={13} />
         </span>
-        LifeOS Assistant
+        OneOS Assistant
         <span className="mock__live" aria-hidden="true" />
       </div>
       <div className="chat">

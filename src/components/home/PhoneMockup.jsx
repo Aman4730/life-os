@@ -35,12 +35,12 @@ const tasks = [
 ];
 
 /**
- * Hero device — a self-contained CSS phone rendering the LifeOS daily brief.
+ * Hero device — a self-contained CSS phone rendering the OneOS daily brief.
  * Built in markup (not an image) so it stays sharp on every screen/DPR.
  */
 export default function PhoneMockup() {
   return (
-    <div className="phone" role="img" aria-label="LifeOS mobile app showing a personalized daily brief with tasks, events and today's plan">
+    <div className="phone" role="img" aria-label="OneOS mobile app showing a personalized daily brief with tasks, events and today's plan">
       <div className="phone__frame">
         <div className="phone__notch" aria-hidden="true" />
         <div className="phone__screen">

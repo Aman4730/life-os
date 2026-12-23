@@ -16,7 +16,7 @@ export default function WelcomeState({ onPick, disabled }) {
         <AssistantAvatar size={46} />
       </span>
       <h3 className="chat-welcome__title">
-        Hi, I&rsquo;m {settings.name} — your LifeOS Assistant.
+        Hi, I&rsquo;m {settings.name} — your OneOS Assistant.
       </h3>
       <p className="chat-welcome__subtitle">{assistant.welcome.subtitle}</p>
 

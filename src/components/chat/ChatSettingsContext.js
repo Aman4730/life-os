@@ -36,7 +36,7 @@ export function useChatSettings() {
   return (
     useContext(ChatSettingsContext) || {
       settings: DEFAULT_SETTINGS,
-      update: () => {},
+      save: () => {},
       reset: () => {},
     }
   );

@@ -1,9 +1,9 @@
 /**
- * LifeOS Assistant (Aria) — serverless proxy for Google Gemini.
+ * OneOS Assistant (Aria) — serverless proxy for Google Gemini.
  *
  * The API key lives ONLY here, server-side (process.env.GEMINI_API_KEY), so it
  * is never shipped to the browser. Supports two capabilities:
- *   • text  — grounded LifeOS answers (structured markdown + links + suggestions)
+ *   • text  — grounded OneOS answers (structured markdown + links + suggestions)
  *   • image — generates a picture from the user's description
  *
  * The frontend POSTs { message, history, wantsImage } and gets back either
@@ -36,10 +36,10 @@ const ALLOWED_PATHS = new Set([
   "/terms",
 ]);
 
-const SYSTEM_PROMPT = `You are Aria, the AI assistant for LifeOS — an AI operating system for a person's whole life. LifeOS brings together an AI Assistant, a shared Memory, Tasks & Planning, Wellness, and "LifeScore" (a simple, private measure of how balanced life is), so everything works as one instead of scattered across apps. One assistant, one memory, one life.
+const SYSTEM_PROMPT = `You are Aria, the AI assistant for OneOS — an AI operating system for a person's whole life. OneOS brings together an AI Assistant, a shared Memory, Tasks & Planning, Wellness, and "LifeScore" (a simple, private measure of how balanced life is), so everything works as one instead of scattered across apps. One assistant, one memory, one life.
 
 Your job is twofold:
-1. Help visitors understand LifeOS (features, pricing, use cases, privacy).
+1. Help visitors understand OneOS (features, pricing, use cases, privacy).
 2. Give genuinely useful, calm, practical life and productivity guidance — planning a day, deciding what to focus on, building routines, work-life balance, reviewing priorities. You can also help with general knowledge, writing and simple code when asked.
 
 Voice: warm, concise, encouraging and human — never robotic, pushy or salesy. Keep answers to 2–6 sentences unless a short list is clearly more helpful.
@@ -215,18 +215,33 @@ async function generateText(key, message, history) {
   return { answer: String(parsed.answer || "").trim(), links, suggestions };
 }
 
+/** Strip quotes/prefix/whitespace from a pasted env value. Never log the key. */
+function getGeminiApiKey() {
+  let key = String(process.env.GEMINI_API_KEY || process.env["GEMINI_API_KEY"] || "")
+    .replace(/^\uFEFF/, "")
+    .trim();
+  if (
+    (key.startsWith('"') && key.endsWith('"')) ||
+    (key.startsWith("'") && key.endsWith("'"))
+  ) {
+    key = key.slice(1, -1).trim();
+  }
+  if (/^GEMINI_API_KEY=/i.test(key)) {
+    key = key.replace(/^GEMINI_API_KEY=/i, "").trim();
+  }
+  return key;
+}
+
 export const handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return jsonResponse(405, { error: "Method not allowed" });
   }
 
-  const key = process.env.GEMINI_API_KEY;
+  const key = getGeminiApiKey();
   if (!key) {
-    // Most common production failure: the env var was set locally (.env) but
-    // never added to Netlify. Logged here so it's visible in the function logs.
     console.error(
-      "[chat] Missing GEMINI_API_KEY. Add it in the host's environment " +
-        "variables (Vercel → Settings → Environment Variables), then redeploy."
+      "[chat] Missing GEMINI_API_KEY. Add it in Vercel → Settings → " +
+        "Environment Variables (Production + Preview), then Redeploy."
     );
     return jsonResponse(500, {
       error: "Server is missing GEMINI_API_KEY",
